@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base foreground/background (Light mode) */
+    --background: 0 0% 96%; /* Off-White #F5F5F5 */
+    --foreground: 0 0% 0%;  /* Black */
+
+    /* Surfaces */
+    --card: 0 0% 100%;             /* Light cards on light bg */
+    --card-foreground: 0 0% 0%;    /* Black text on light cards */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    /* Brand colors */
+    --primary: 240 64% 27%;            /* Midnight Navy #191970 */
+    --primary-foreground: 0 0% 100%;   /* White on primary */
+    --primary-glow: 240 64% 37%;       /* Lighter primary for gradients */
+
+    /* Secondary used as neutral support surface, not the crimson */
+    --secondary: 0 0% 18%;             /* Charcoal surface for sections */
+    --secondary-foreground: 0 0% 100%; /* White on charcoal */
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 35%;
+
+    /* Accent for CTAs */
+    --accent: 46 65% 52%;              /* Gold #D4AF37 */
+    --accent-foreground: 0 0% 0%;      /* Black text for better contrast on gold */
+
+    /* Emergency/alerts */
+    --destructive: 0 68% 42%;          /* Crimson #B22222 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI chroma (Platinum Silver for borders, inputs, subtle UI) */
+    --border: 45 6% 89%;               /* Platinum Silver #E5E4E2 */
+    --input: 45 6% 89%;
+    --ring: 46 65% 52%;                /* Gold focus ring */
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(240 64% 27%) 0%, hsl(240 64% 37%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(46 65% 52%) 0%, hsl(46 65% 62%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(240 64% 27%) 0%, hsl(46 65% 52%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(0 0% 96%) 100%);
+    
+    --shadow-soft: 0 2px 8px -2px hsl(240 64% 27% / 0.10);
+    --shadow-medium: 0 4px 16px -4px hsl(240 64% 27% / 0.15);
+    --shadow-strong: 0 8px 32px -8px hsl(240 64% 27% / 0.20);
+    --shadow-glow: 0 0 24px hsl(240 64% 27% / 0.30);
+    
+    /* Sidebar tokens aligned to new palette */
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-primary: 240 64% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 100%;
+    --sidebar-accent-foreground: 0 0% 12%;
+    --sidebar-border: 45 6% 89%;
+    --sidebar-ring: 46 65% 52%;
+  }
+
+  .dark {
+    /* Base foreground/background (Dark mode) */
+    --background: 0 0% 11%;           /* Charcoal Black #1C1C1C */
+    --foreground: 0 0% 100%;          /* White text */
+
+    /* Surfaces */
+    --card: 0 0% 12%;                 /* Slightly lighter than bg */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Brand */
+    --primary: 240 64% 27%;           /* Midnight Navy */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 240 64% 37%;
+
+    /* Secondary surfaces remain charcoal */
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 22%;
+    --muted-foreground: 0 0% 70%;
+
+    /* Accent Gold */
+    --accent: 46 65% 52%;
+    --accent-foreground: 0 0% 0%;
+
+    /* Emergency */
+    --destructive: 0 68% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI chroma */
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 46 65% 52%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 11%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 240 64% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-ring: 46 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--accent) / 0.6);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility classes */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.gradient-accent {
+  background: var(--gradient-accent);
+}
+
+.gradient-hero {
+  background: var(--gradient-hero);
+}
+
+.gradient-card {
+  background: var(--gradient-card);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+.shadow-strong {
+  box-shadow: var(--shadow-strong);
+}
+
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+.transition-smooth {
+  transition: var(--transition-smooth);
+}
+
+.transition-bounce {
+  transition: var(--transition-bounce);
+}
